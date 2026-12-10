@@ -35,11 +35,10 @@ Node.js 22以上とpnpm 11.18.0を使用してください。
 corepack enable
 corepack prepare pnpm@11.18.0 --activate
 pnpm install
-cp .env.example .env
 pnpm dev
 ```
 
-`.env` の `PUBLIC_SITE_URL` を取得したドメインへ変更してください。ドメインはページ本文には表示されず、canonical、OG URL、サイトマップ、robots.txtの生成にのみ使われます。
+公開ドメインは `astro.config.ts` の `site` で設定します。
 
 ## ビルド
 

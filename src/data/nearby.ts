@@ -1,4 +1,5 @@
 export type NearbySpot = {
+  slug: string;
   name: string;
   image: string;
   imageAlt: string;
@@ -10,6 +11,7 @@ export type NearbySpot = {
 
 export const nearbySpots: NearbySpot[] = [
   {
+    slug: 'tenjin-central-park',
     name: '天神中央公園',
     image: '/images/nearby/tenjin-central-park.webp',
     imageAlt: '緑に包まれた天神中央公園',
@@ -19,6 +21,7 @@ export const nearbySpots: NearbySpot[] = [
     highlight: '芝生・川辺・休憩',
   },
   {
+    slug: 'acros-fukuoka-step-garden',
     name: 'アクロス福岡 ステップガーデン',
     image: '/images/nearby/acros-fukuoka.webp',
     imageAlt: '緑の階段状庭園を備えたアクロス福岡',
@@ -28,6 +31,7 @@ export const nearbySpots: NearbySpot[] = [
     highlight: '都市建築・緑・眺望',
   },
   {
+    slug: 'suikyo-tenmangu',
     name: '水鏡天満宮',
     image: '/images/nearby/mizukagami-tenmangu.webp',
     imageAlt: '水鏡天満宮の社殿',
@@ -37,6 +41,7 @@ export const nearbySpots: NearbySpot[] = [
     highlight: '天神の地名・歴史',
   },
   {
+    slug: 'kihinkan',
     name: '旧福岡県公会堂貴賓館',
     image: '/images/nearby/kihinkan.webp',
     imageAlt: 'フレンチ・ルネサンス様式の旧福岡県公会堂貴賓館',

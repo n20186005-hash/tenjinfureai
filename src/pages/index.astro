@@ -160,7 +160,10 @@ const homeEventNote = `最終確認：${LAST_CONFIRMED}。掲載は2026年度の
   <section class="section-shell border-y border-black/10 bg-white/[0.55]">
     <div class="container-site">
       <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
-        <SectionHeading eyebrow="TENJIN WALK" title="広場の先へ、まちを歩く。" description="公園、緑の建築、神社、歴史的洋館。徒歩10分圏に、天神のいくつもの表情が集まっています。" />
+        <div>
+          <SectionHeading eyebrow="TENJIN WALK" title="広場の先へ、まちを歩く。" description="公園、緑の建築、神社、歴史的洋館。徒歩10分圏に、天神のいくつもの表情が集まっています。" />
+          <a href="/nearby" class="mt-5 inline-flex font-bold text-moss underline underline-offset-4">周辺スポットをすべて見る <span aria-hidden="true">→</span></a>
+        </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-5">
           {nearbySpots.slice(0, 2).map((spot) => (
             <a href="/nearby" class="group relative overflow-hidden rounded-[1.75rem] text-white">

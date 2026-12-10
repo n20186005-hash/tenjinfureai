@@ -1,0 +1,127 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { attractionGuides, attractionPath, type AttractionGuide } from '@/data/attraction-guides';
+
+export function getStaticPaths() {
+  return attractionGuides.map((spot) => ({ params: { slug: spot.slug }, props: { spot } }));
+}
+
+const { spot } = Astro.props as { spot: AttractionGuide };
+const query = encodeURIComponent(`${spot.name} 福岡市${spot.address}`);
+const map = `https://www.google.com/maps/search/?api=1&query=${query}`;
+const origin = encodeURIComponent('福岡市役所西側ふれあい広場');
+const directions = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${query}&travelmode=walking`;
+const url = new URL(attractionPath(spot), Astro.site);
+const description = `${spot.summary} 交通アクセス、開館・参観情報、見どころを紹介します。`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': `${url.href}#attraction`,
+  name: spot.name,
+  description: spot.summary,
+  url: url.href,
+  image: new URL(spot.image, Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: '福岡市',
+    addressRegion: '福岡県',
+    addressCountry: 'JP',
+    streetAddress: spot.address,
+  },
+  hasMap: map,
+};
+const related = attractionGuides.filter((item) => item.area === spot.area && item.slug !== spot.slug).slice(0, 3);
+const faq = [
+  [`${spot.name}の入口へはどう行きますか？`, spot.access],
+  ['開館・参観時間は？', spot.hours],
+  ['入場や散策はいくらですか？', spot.admission],
+  ['どのくらい時間を取ればよいですか？', `滞在の目安は${spot.stay}です。${spot.route[0]}`],
+  ['訪問前に気を付けることはありますか？', spot.note],
+];
+const stayAreas: Record<string, string> = {
+  天神: '広場の催事と一緒に訪ねるなら、天神駅や天神南駅の周辺を拠点にすると徒歩で戻れます。',
+  '中洲・川端': '川端で観劇や夕食を楽しむ日は、中洲川端駅の周辺なら終演後も歩いて戻りやすいです。',
+  博多旧市街: '寺町の朝散歩と新幹線移動を組み合わせるなら、博多口から祇園にかけてのエリアが便利です。',
+  '大濠・六本松': '早朝の池の散歩を優先するなら大濠公園駅側へ。六本松も巡るなら地下鉄を使いやすい場所を選びましょう。',
+  '薬院・港': '南の街歩きと港を一日に組み合わせるなら、地下鉄と博多ふ頭方面のバスを使いやすい天神周辺が拠点になります。',
+};
+---
+<BaseLayout title={`${spot.name}の見どころ・アクセス`} {description} image={spot.image} imageAlt={spot.imageAlt} pageSchema={schema}>
+  <PageHero eyebrow={spot.area} title={spot.name} description={spot.summary} image={spot.image} imageAlt={spot.imageAlt}>
+    <p class="mt-5 text-sm font-bold leading-7 text-ink/80">{spot.hours}</p>
+    <div class="mt-5 flex flex-wrap gap-3 text-sm font-bold">
+      <a href={map} class="rounded-full bg-moss px-5 py-3 text-white">地図・口コミを見る</a>
+      <a href="/nearby" class="rounded-full border border-black/10 bg-white px-5 py-3 text-moss">周辺スポット一覧</a>
+    </div>
+  </PageHero>
+
+  <div class="container-narrow space-y-6 pb-24">
+    <section class="card-surface p-6 sm:p-8">
+      <h2 class="font-serif text-3xl font-bold">{spot.name}について</h2>
+      <p class="mt-4 leading-8 text-ink/75">{spot.about}</p>
+      <a href={spot.source} class="mt-4 inline-block text-sm font-bold text-moss underline">施設情報・公式案内</a>
+    </section>
+
+    <section class="card-surface p-6 sm:p-8">
+      <h2 class="font-serif text-3xl font-bold">基本情報</h2>
+      <dl class="mt-5 divide-y divide-black/10 border-y border-black/10 text-sm leading-7">
+        {[
+          ['住所', `福岡県福岡市${spot.address}`],
+          ['エリア', spot.area],
+          ['開館・参観時間', spot.hours],
+          ['入場料', spot.admission],
+          ['滞在の目安', spot.stay],
+        ].map(([label, value]) => (
+          <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+            <dt class="font-bold">{label}</dt>
+            <dd class="text-ink/75">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <h3 class="mt-6 font-serif text-xl font-bold">交通アクセス</h3>
+      <p class="mt-2 leading-7 text-ink/75">{spot.access}</p>
+      <a href={directions} class="mt-3 inline-block text-sm font-bold text-moss underline">ふれあい広場からの徒歩経路</a>
+    </section>
+
+    <section class="card-surface p-6 sm:p-8">
+      <h2 class="font-serif text-3xl font-bold">見どころと回り方</h2>
+      <ol class="mt-4 list-decimal space-y-3 pl-6 leading-7 text-ink/75">
+        {spot.route.map((step) => <li>{step}</li>)}
+      </ol>
+      <h3 class="mt-6 font-serif text-xl font-bold">訪問前のヒント</h3>
+      <p class="mt-2 leading-7 text-ink/75">{spot.note}</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">写真を撮るなら</h3>
+      <p class="mt-2 leading-7 text-ink/75">{spot.photoTip}</p>
+      <a href={spot.photoSource ?? '/credits'} class="mt-3 inline-block text-sm font-bold text-moss underline">写真の出典</a>
+      <h3 class="mt-6 font-serif text-xl font-bold">宿泊エリア</h3>
+      <p class="mt-2 leading-7 text-ink/75">{stayAreas[spot.area]}</p>
+    </section>
+
+    <section class="card-surface p-6 sm:p-8">
+      <h2 class="font-serif text-3xl font-bold">よくある質問</h2>
+      <div class="mt-4 divide-y divide-black/10">
+        {faq.map(([question, answer]) => (
+          <details class="py-3">
+            <summary class="cursor-pointer font-bold">{question}</summary>
+            <p class="mt-2 text-sm leading-7 text-ink/75">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="card-surface p-6 sm:p-8">
+      <h2 class="font-serif text-3xl font-bold">口コミと地図</h2>
+      <p class="mt-3 leading-7 text-ink/75">福岡県福岡市{spot.address}</p>
+      <a href={map} class="mt-4 inline-block font-bold text-moss underline">{spot.name}の評価・口コミをGoogle マップで見る</a>
+    </section>
+
+    <nav class="card-surface p-6 sm:p-8" aria-label="近くの見どころ">
+      <h2 class="font-serif text-3xl font-bold">近くの見どころ</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-moss">
+        {related.map((item) => <li><a href={attractionPath(item)} class="underline">{item.name}</a></li>)}
+        <li><a href="/nearby" class="underline">周辺スポット一覧</a></li>
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>

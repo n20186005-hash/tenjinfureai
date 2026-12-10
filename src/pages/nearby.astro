@@ -3,8 +3,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { nearbySpots, walkingRoute } from '@/data/nearby';
+import { additionalGuides, attractionPath } from '@/data/attraction-guides';
+
+const areas = [...new Set(additionalGuides.map(({ area }) => area))];
 ---
-<BaseLayout title="周辺スポット" description="福岡市役所西側ふれあい広場から歩ける天神中央公園、アクロス福岡、水鏡天満宮、旧福岡県公会堂貴賓館を紹介。" image="/images/nearby/acros-fukuoka.webp">
+<BaseLayout title="周辺スポット" description="天神中央公園やアクロス福岡から、中洲・川端、博多旧市街、大濠まで。福岡市役所西側ふれあい広場を起点に、各スポットの行き方と見どころを紹介。" image="/images/nearby/acros-fukuoka.webp">
   <PageHero
     eyebrow="NEARBY PLACES"
     title="徒歩10分に、天神の物語がある。"
@@ -25,7 +28,7 @@ import { nearbySpots, walkingRoute } from '@/data/nearby';
               <span class="rounded-full bg-moss px-3 py-1.5 text-white">{spot.walk}</span>
               <span class="rounded-full bg-paper px-3 py-1.5 text-moss">{spot.stay}</span>
             </div>
-            <h2 class="mt-5 font-serif text-3xl font-bold">{spot.name}</h2>
+            <h2 class="mt-5 font-serif text-3xl font-bold"><a href={attractionPath(spot)} class="underline decoration-black/20 underline-offset-4 hover:text-moss">{spot.name}</a></h2>
             <p class="mt-4 text-sm leading-7 text-ink/[0.65]">{spot.description}</p>
             <p class="mt-5 border-t border-black/10 pt-5 text-xs font-black tracking-[0.12em] text-festival">{spot.highlight}</p>
           </div>
@@ -75,6 +78,31 @@ import { nearbySpots, walkingRoute } from '@/data/nearby';
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section-shell border-t border-black/10" aria-labelledby="area-guides">
+    <div class="container-site">
+      <h2 id="area-guides" class="display-title text-4xl sm:text-5xl">エリアから探す</h2>
+      <nav class="mt-5 flex flex-wrap gap-3" aria-label="エリア一覧">
+        {areas.map((area, index) => <a href={`#area-${index + 1}`} class="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-bold text-moss">{area}</a>)}
+      </nav>
+      {areas.map((area, index) => (
+        <section id={`area-${index + 1}`} class="mt-12 scroll-mt-24">
+          <h3 class="font-serif text-3xl font-bold">{area}</h3>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {additionalGuides.filter((spot) => spot.area === area).map((spot) => (
+              <article class="card-surface overflow-hidden">
+                <img src={spot.image} alt={spot.imageAlt} class="aspect-[16/10] w-full object-cover" width="1100" height="688" loading="lazy" />
+                <div class="p-6">
+                  <h4 class="font-serif text-xl font-bold"><a href={attractionPath(spot)} class="underline decoration-black/20 underline-offset-4 hover:text-moss">{spot.name}</a></h4>
+                  <p class="mt-3 text-sm leading-7 text-ink/65">{spot.summary}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 </BaseLayout>

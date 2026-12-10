@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
+import { attractionGuides, attractionPath } from '@/data/attraction-guides';
 
-const pages = ['', '/about', '/events', '/access', '/food', '/nearby', '/card', '/privacy', '/events/chikugogawa-megumi-2026', '/events/kankyo-festival-2026'];
+const pages = ['', '/about', '/events', '/access', '/food', '/nearby', '/card', '/privacy', '/guide', '/events/chikugogawa-megumi-2026', '/events/kankyo-festival-2026', ...attractionGuides.map(attractionPath)];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://tenjinfureai.com');
