@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
+import { visitInformation } from '@/data/attraction-visit';
 import { attractionDetails } from '@/data/attraction-details';
 import { attractionGuides, attractionPath, type AttractionGuide } from '@/data/attraction-guides';
 
@@ -10,6 +11,11 @@ export function getStaticPaths() {
 
 const { spot } = Astro.props as { spot: AttractionGuide };
 const detail = attractionDetails[spot.slug];
+const visit = visitInformation[spot.slug];
+const hours = visit.hours ?? spot.hours;
+const admission = visit.admission ?? spot.admission;
+const { rating } = visit;
+const ratingLabel = rating && `${rating.score} / 5（${rating.count.toLocaleString('ja-JP')}件）`;
 const query = encodeURIComponent(`${spot.name} 福岡市${spot.address}`);
 const map = `https://www.google.com/maps/search/?api=1&query=${query}`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
@@ -35,10 +41,11 @@ const schema = {
 const related = attractionGuides.filter((item) => item.area === spot.area && item.slug !== spot.slug).slice(0, 3);
 const faq = [
   [`${spot.name}の入口へはどう行きますか？`, spot.access],
-  ['開館・参観時間は？', spot.hours],
-  ['入場や散策はいくらですか？', spot.admission],
+  ['開館・参観時間は？', hours],
+  ['入場や散策はいくらですか？', admission],
   ['どのくらい時間を取ればよいですか？', `滞在の目安は${spot.stay}です。${spot.route[0]}`],
   [detail.question, detail.answer],
+  ...visit.faq,
 ];
 const stayAreas: Record<string, string> = {
   天神: '広場の催事と一緒に訪ねるなら、天神駅や天神南駅の周辺を拠点にすると徒歩で戻れます。',
@@ -50,7 +57,11 @@ const stayAreas: Record<string, string> = {
 ---
 <BaseLayout title={`${spot.name}の見どころ・アクセス`} {description} image={spot.image} imageAlt={spot.imageAlt} pageSchema={schema} mapHref={map} mapLabel={`${spot.name}の地図を開く`}>
   <PageHero eyebrow={spot.area} title={spot.name} description={spot.summary} image={spot.image} imageAlt={spot.imageAlt}>
-    <p class="mt-5 text-sm font-bold leading-7 text-ink/80">{spot.hours}</p>
+    <p class="mt-5 text-sm font-bold leading-7 text-ink/80">{hours}</p>
+    <p class="mt-2 text-sm">
+      {rating ? <a href="#reviews" class="font-bold text-moss underline">Yahoo!マップ {ratingLabel}</a>
+        : <a href="#reviews" class="font-bold text-moss underline">訪問者の評価・口コミ</a>}
+    </p>
     <div class="mt-5 flex flex-wrap gap-3 text-sm font-bold">
       <a href={map} class="rounded-full bg-moss px-5 py-3 text-white">{spot.name}の地図・口コミ</a>
       <a href="/nearby" class="rounded-full border border-black/10 bg-white px-5 py-3 text-moss">周辺スポット一覧</a>
@@ -59,7 +70,13 @@ const stayAreas: Record<string, string> = {
 
   <div class="container-narrow space-y-6 pb-24">
     <section class="card-surface p-6 sm:p-8">
-      <h2 class="font-serif text-3xl font-bold">{spot.name}について</h2>
+      <h2 class="font-serif text-3xl font-bold">{spot.name}を訪ねる</h2>
+      <p class="mt-4 leading-8 text-ink/75">{spot.summary}</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">回り方のヒント</h3>
+      <p class="mt-2 leading-7 text-ink/75">{visit.tip}</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">この場所の特色</h3>
+      <p class="mt-2 leading-7 text-ink/75">{visit.category}</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">{spot.name}について</h3>
       <p class="mt-4 font-bold text-moss">管理・運営　{detail.manager}</p>
       <p class="mt-4 leading-8 text-ink/75">{spot.about}</p>
       <p class="mt-4 leading-8 text-ink/75">{detail.history}</p>
@@ -73,10 +90,14 @@ const stayAreas: Record<string, string> = {
       <h2 class="font-serif text-3xl font-bold">基本情報</h2>
       <dl class="mt-5 divide-y divide-black/10 border-y border-black/10 text-sm leading-7">
         {[
+          ['施設名', spot.name],
+          ['種類', visit.category],
+          ['管理・運営', detail.manager],
+          ['最寄りの交通', visit.station],
           ['住所', `福岡県福岡市${spot.address}`],
           ['エリア', spot.area],
-          ['開館・参観時間', spot.hours],
-          ['入場料', spot.admission],
+          ['開館・参観時間', hours],
+          ['入場料', admission],
           ['滞在の目安', spot.stay],
         ].map(([label, value]) => (
           <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
@@ -85,13 +106,19 @@ const stayAreas: Record<string, string> = {
           </div>
         ))}
       </dl>
+      <h3 class="mt-6 font-serif text-xl font-bold">開館・参観時間</h3>
+      <p class="mt-2 leading-7 text-ink/75">{hours}</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">入場料・観覧料</h3>
+      <p class="mt-2 leading-7 text-ink/75">{admission}</p>
+      {visit.source && <a href={visit.source} class="mt-3 inline-block text-sm font-bold text-moss underline">開館時間・料金の案内</a>}
       <h3 class="mt-6 font-serif text-xl font-bold">交通アクセス</h3>
+      <p class="mt-2 font-bold">{visit.station}</p>
       <p class="mt-2 leading-7 text-ink/75">{spot.access} {detail.access}</p>
       <a href={directions} class="mt-3 inline-block text-sm font-bold text-moss underline">{spot.name}への経路をGoogle マップで開く</a>
     </section>
 
     <section class="card-surface p-6 sm:p-8">
-      <h2 class="font-serif text-3xl font-bold">建築・景観の見どころ</h2>
+      <h2 class="font-serif text-3xl font-bold">歴史・建築・景観の見どころ</h2>
       <p class="mt-4 leading-8 text-ink/75">{detail.features}</p>
       <h3 class="mt-6 font-serif text-xl font-bold">歩いて回る順番</h3>
       <ol class="mt-4 list-decimal space-y-3 pl-6 leading-7 text-ink/75">
@@ -128,10 +155,22 @@ const stayAreas: Record<string, string> = {
       </div>
     </section>
 
+    <section id="reviews" class="card-surface scroll-mt-24 p-6 sm:p-8">
+      <h2 class="font-serif text-3xl font-bold">訪問者の評価・口コミ</h2>
+      {rating && (
+        <p class="mt-4 leading-7 text-ink/75">
+          <a href={rating.source} class="font-bold text-moss underline">Yahoo!マップ {ratingLabel}</a>
+          <span class="block text-sm">2026年12月10日閲覧</span>
+        </p>
+      )}
+      <a href={map} class="mt-4 inline-block font-bold text-moss underline">{spot.name}の口コミをGoogle マップで見る</a>
+    </section>
+
     <section class="card-surface p-6 sm:p-8">
-      <h2 class="font-serif text-3xl font-bold">口コミと地図</h2>
+      <h2 class="font-serif text-3xl font-bold">住所・地図・経路</h2>
       <p class="mt-3 leading-7 text-ink/75">福岡県福岡市{spot.address}</p>
-      <a href={map} class="mt-4 inline-block font-bold text-moss underline">{spot.name}の評価・口コミをGoogle マップで見る</a>
+      <a href={map} class="mt-4 inline-block font-bold text-moss underline">{spot.name}の場所をGoogle マップで見る</a>
+      <a href={directions} class="mt-4 block font-bold text-moss underline">{spot.name}までの経路を開く</a>
     </section>
 
     <nav class="card-surface p-6 sm:p-8" aria-label="近くの見どころ">
