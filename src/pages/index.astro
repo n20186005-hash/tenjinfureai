@@ -9,6 +9,7 @@ import { quickFacts, site } from '@/data/site';
 import { eventSchedule, getEventNowModule, getUpcomingEvents, LAST_CONFIRMED } from '@/data/events';
 import { foodSpots } from '@/data/food';
 import { nearbySpots } from '@/data/nearby';
+import { attractionPath } from '@/data/attraction-guides';
 
 const nextEvent = getUpcomingEvents(1, new Date())[0];
 const { heading: homeEventHeading, events: homeEvents } = getEventNowModule(new Date());
@@ -161,12 +162,12 @@ const homeEventNote = `最終確認：${LAST_CONFIRMED}。掲載は2026年度の
     <div class="container-site">
       <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
         <div>
-          <SectionHeading eyebrow="TENJIN WALK" title="広場の先へ、まちを歩く。" description="公園、緑の建築、神社、歴史的洋館。徒歩10分圏に、天神のいくつもの表情が集まっています。" />
+          <SectionHeading eyebrow="TENJIN WALK" title="広場の先へ、まちを歩く。" description="公園、緑の建築、神社、歴史的洋館。広場から歩ける天神のスポットと、中洲・博多・大濠まで足を延ばす散策先を紹介します。" />
           <a href="/nearby" class="mt-5 inline-flex font-bold text-moss underline underline-offset-4">周辺スポットをすべて見る <span aria-hidden="true">→</span></a>
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-5">
           {nearbySpots.slice(0, 2).map((spot) => (
-            <a href="/nearby" class="group relative overflow-hidden rounded-[1.75rem] text-white">
+            <a href={attractionPath(spot)} class="group relative overflow-hidden rounded-[1.75rem] text-white">
               <img src={spot.image} alt={spot.imageAlt} class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" width="700" height="875" loading="lazy" />
               <div class="absolute inset-0 bg-linear-to-t from-ink/[0.85] via-ink/10 to-transparent"></div>
               <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7">

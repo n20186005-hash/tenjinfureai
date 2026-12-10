@@ -11,6 +11,8 @@ interface Props {
   image?: string;
   noindex?: boolean;
   imageAlt?: string;
+  mapHref?: string;
+  mapLabel?: string;
   pageSchema?: Record<string, unknown>;
 }
 
@@ -90,7 +92,7 @@ const schema = pageSchema ?? {
     </script>
   </head>
   <body>
-    <Header />
+    <Header mapHref={Astro.props.mapHref} mapLabel={Astro.props.mapLabel} />
     <main>
       <slot />
     </main>
