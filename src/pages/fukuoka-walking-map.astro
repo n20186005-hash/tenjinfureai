@@ -1,0 +1,345 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const title = '福岡・天神の散策マップ｜海・街・里山をめぐる5コース';
+const description = '天神ふれあい広場を起点に福岡を散策。博多の歴史、街の緑、博多湾、親子、油山の里山の5コースから、移動時間・料金・天気に合う行き先を選べます。';
+const routes = [
+  {
+    id: "heritage",
+    name: "博多の歴史",
+    area: "天神 → 博多旧市街",
+    time: "2〜3時間",
+    color: "#913950",
+    points: [
+      {
+        name: "水鏡天満宮",
+        slug: "suikyo-tenmangu",
+        transfer: "広場から市役所の東側を回って徒歩5〜8分",
+        stay: "午前に10〜15分",
+        ticket: "参拝無料",
+        detail: "明治通り沿いの鳥居から入り、天神の地名の由来をたどります。",
+        source: "https://yokanavi.com/spots/26949",
+      },
+      {
+        name: "旧福岡県公会堂貴賓館",
+        slug: "kihinkan",
+        transfer: "明治通りを渡り、公園の西中洲側へ徒歩6〜10分",
+        stay: "午前に30〜40分",
+        ticket: "大人200円。月曜休館（休日なら翌日）",
+        detail: "屋根の塔と窓を外から見比べてから館内へ。",
+        source: "https://www.fukuokaken-kihinkan.jp/about.html",
+      },
+      {
+        name: "櫛田神社",
+        slug: "kushida-shrine",
+        transfer: "那珂川を渡って川端方面へ徒歩12〜18分",
+        stay: "昼前に15〜25分",
+        ticket: "参拝無料",
+        detail: "祭礼日は参拝の列と通行案内に合わせます。",
+        source: "https://www.crossroadfukuoka.jp/feature/kushidashrine",
+      },
+      {
+        name: "「博多町家」ふるさと館",
+        slug: "hakata-machiya-museum",
+        transfer: "神社の冷泉町側から徒歩2〜4分",
+        stay: "昼前後に30〜45分",
+        ticket: "展示棟は一般200円。第4月曜は休館（祝休日なら翌平日）",
+        detail: "町家の間取りを見て、七隈線の櫛田神社前駅から戻れます。",
+        source: "https://hakatamachiya.com/access/",
+      },
+    ],
+    tip: "月曜は貴賓館の外観と神社を中心に。第4月曜はふるさと館も閉まるため、館内見学を優先するなら別日に。工芸体験を希望する場合は、通常の展示見学とは別にふるさと館の実施日と予約方法を確認してください。",
+  },
+  {
+    id: "green",
+    name: "街の緑",
+    area: "天神中央公園 → 天神北",
+    time: "1時間半〜2時間",
+    color: "#1e6746",
+    points: [
+      {
+        name: "天神中央公園",
+        slug: "tenjin-central-park",
+        transfer: "広場から市役所東側の芝生へ徒歩3〜5分",
+        stay: "午前に15〜25分",
+        ticket: "園路の散策は無料",
+        detail: "芝生の端から、公園の緑と建物の植栽がつながって見える位置を探します。",
+        source: "https://www.crossroadfukuoka.jp/spot/12307",
+      },
+      {
+        name: "アクロス福岡 ステップガーデン",
+        slug: "acros-fukuoka-step-garden",
+        transfer: "公園側の屋外入口へ徒歩2〜4分",
+        stay: "開園直後に25〜40分",
+        ticket: "入園無料。屋上展望台は土日祝のみ",
+        detail: "階段で上がります。雨天閉園時や階段を避けたい日は芝生側から眺めましょう。",
+        source: "https://www.acrosfukuoka.com/stepgarden/",
+      },
+      {
+        name: "須崎公園",
+        slug: "susaki-park",
+        transfer: "明治通りを渡り、天神北へ徒歩12〜18分",
+        stay: "昼前に20〜30分",
+        ticket: "開放区画は無料",
+        detail: "福岡市民ホール側の園路へ。整備中の区画は現地の案内に従います。",
+        source: "https://www.fukuoka-civic-hall.jp/topics/20250328-001/",
+      },
+    ],
+    tip: "通常の散策は予約不要。ステップガーデンは11〜2月に閉園が17時へ早まり、雨や足元の状態で閉園することがあります。屋上を目当てにする日は曜日も確認しましょう。",
+  },
+  {
+    id: "coast",
+    name: "博多湾の海辺",
+    area: "博多ふ頭 → 百道浜",
+    time: "3〜4時間",
+    color: "#175d8b",
+    points: [
+      {
+        name: "博多ポートタワー",
+        slug: "hakata-port-tower",
+        transfer: "天神ソラリアステージ前2Aから博多ふ頭まで西鉄バスで約10分",
+        stay: "午前〜昼に30〜45分",
+        ticket: "入場無料。水曜休館（休日なら翌平日）",
+        detail: "先に港を見渡し、ふ頭の乗船客の動線を空けて歩きます。",
+        source: "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/port_museum.html",
+      },
+      {
+        name: "シーサイドももち海浜公園（百道浜）",
+        slug: null,
+        transfer: "西鉄バスで天神へ戻り、天神高速バスターミナル前1Aから福岡タワー方面へ。乗車・乗換・徒歩で約40〜60分",
+        stay: "午後に30〜45分",
+        ticket: "浜辺の散策は無料",
+        detail: "福岡タワー南口から海側へ。風が強い日は舗装された園路を短く歩きます。",
+        source: "https://www.marizon-kankyo.jp/access/",
+      },
+      {
+        name: "福岡タワー",
+        slug: null,
+        transfer: "浜辺からタワー入口まで徒歩5〜8分",
+        stay: "夕方に40〜60分",
+        ticket: "展望は有料。公式前売りあり",
+        detail: "日没前後に登る場合は、待ち時間と帰りのバスを先に見込んでおきます。",
+        source: "https://www.fukuokatower.co.jp/charge/",
+      },
+    ],
+    tip: "百道浜の散策だけならチケット不要。タワーに登る予定が決まっていれば、公式の前売りを確認。天神への帰りは福岡タワー南口かTNC放送会館のバス停へ。ドームの催事日は移動に余裕を持ちましょう。",
+  },
+  {
+    id: "family",
+    name: "親子で遊ぶ",
+    area: "六本松 → 大濠公園",
+    time: "3〜4時間",
+    color: "#8b4e16",
+    points: [
+      {
+        name: "福岡市科学館",
+        slug: "fukuoka-city-science-museum",
+        transfer: "天神南駅から七隈線約10分、六本松駅3番出口すぐ",
+        stay: "午前に60〜90分",
+        ticket: "入館無料。基本展示室とドームシアターは別途チケットが必要",
+        detail: "プラネタリウムは上映時刻を先に決め、前後に展示を回ります。",
+        source: "https://www.fukuokacity-kagakukan.jp/use/index.html",
+      },
+      {
+        name: "福岡市美術館",
+        slug: "fukuoka-art-museum",
+        transfer: "六本松駅2番出口側から大濠公園の南東へ徒歩10〜15分",
+        stay: "昼前後に25〜45分",
+        ticket: "展覧会は有料の場合あり。キッズスペースは館の利用案内へ",
+        detail: "2階の「森のたね」で絵本を読みながら休憩できます。",
+        source: "https://www.fukuoka-art-museum.jp/guide/kids/",
+      },
+      {
+        name: "大濠公園・東側児童遊園",
+        slug: "ohori-park",
+        transfer: "池の東側を北へ徒歩8〜12分",
+        stay: "午後に30〜50分",
+        ticket: "遊具広場は無料",
+        detail: "くじら公園で遊んだら池の一周は省略し、大濠公園駅へ向かえます。",
+        source: "https://www.pref.fukuoka.lg.jp/press-release/oohori-park-playarea-open.html",
+      },
+    ],
+    tip: "雨なら科学館と美術館の2か所を軸に。休日のプラネタリウムは上映回と公式の販売方法を出発前に確認し、当日券の回は先に受付を済ませましょう。",
+  },
+  {
+    id: "rural",
+    name: "油山の里山",
+    area: "油山牧場 → 市民の森",
+    time: "天神往復で半日〜1日",
+    color: "#6b4f86",
+    points: [
+      {
+        name: "油山牧場",
+        slug: null,
+        transfer: "天神南から七隈線で福大前まで約16分。運行日は福大正門前から臨時バスで30〜35分、運行日以外は福大前からタクシーなど",
+        stay: "午前に45〜75分",
+        ticket: "入園無料。ふれあい体験は別料金",
+        detail: "牧場側入口で下車。草地を眺め、動物とのふれあいは受付と実施時間を確認します。",
+        source: "https://www.aburayama-fukuoka.com/look/",
+      },
+      {
+        name: "森のひろば",
+        slug: null,
+        transfer: "牧場のP4側から舗装路で約25〜35分。園内モビリティを使う場合は森のひろば前で下車",
+        stay: "昼前後に20〜30分",
+        ticket: "散策無料。園内モビリティは有料",
+        detail: "森の案内所で園路の開放状況を確認し、休憩してから観察路へ向かいます。",
+        source: "https://www.aburayama-fukuoka.com/park_bus_timetable/",
+      },
+      {
+        name: "油山自然観察センター",
+        slug: null,
+        transfer: "森のひろばから舗装路で約8〜12分",
+        stay: "午後早めに25〜40分",
+        ticket: "入園無料。観察会は募集案内ごとに確認",
+        detail: "展示で季節の生き物を見て、歩ける範囲で観察路へ。センターは水曜休館（祝日なら翌平日）。",
+        source: "https://www.city.fukuoka.lg.jp/nosui/seisakukikaku/life/aburayamashiminnomori.html",
+      },
+    ],
+    tip: "西鉄の臨時バスは2027年3月の土日祝に運行予定。出発前に復路も確認し、園内移動の待ち時間を含めて牧場側の乗り場へ早めに戻りましょう。運行日以外は往復の車を確保。徒歩散策は入園無料で、体験の受付は運営者の案内へ。",
+  },
+];
+
+const faq = [
+  ['天神で2時間しかないときは、どのコースが回りやすい？', '街の緑コースがおすすめです。広場から天神中央公園、ステップガーデン、須崎公園を歩けます。残り時間が少なければ中央公園とアクロス福岡で折り返しましょう。'],
+  ['車なしで海辺や油山まで行けますか？', '百道浜は天神から西鉄バスで行けます。油山は臨時バスの運行日に福大前で乗り継げます。運行日以外は往復のタクシーを手配するか、大濠公園など地下鉄で行ける場所を選びましょう。'],
+  ['雨の日に子どもと回るなら？', '六本松駅近くの福岡市科学館を中心に。雨が弱ければ福岡市美術館まで足を延ばし、東側児童遊園は晴れの日に回しましょう。上映時刻と両館の休館日も確認を。'],
+  ['歩きやすい季節はいつ？', '天神や博多を歩くなら春・秋の午前が組みやすい時期です。油山の色づきは場所で時期が異なります。百道浜は季節を問わず風が出やすいので、風の予報も確認しましょう。'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'ja',
+  url: new URL(Astro.url.pathname, Astro.site ?? new URL('https://tenjinfureai.com')).href,
+};
+---
+
+<BaseLayout
+  pageTitleOverride={title}
+  description={description}
+  image="/images/plaza/plaza-aerial.webp"
+  imageAlt="上空から見た福岡市役所西側ふれあい広場と天神の街並み"
+  pageSchema={schema}
+  disableAnalytics
+>
+  <article class="container-narrow pb-24 pt-28 sm:pt-36">
+    <header>
+      <p class="text-sm leading-6"><a class="underline underline-offset-4" href="/guide">天神の計画ガイド</a></p>
+      <h1 class="display-title mt-5 text-4xl sm:text-6xl">福岡・天神からめぐる<br class="hidden sm:block" />5つの散策コース</h1>
+      <p class="mt-6 max-w-[42rem] text-base leading-8">
+        福岡市役所西側ふれあい広場を旅の拠点に、博多の歴史、天神の緑、博多湾の海辺、六本松・大濠の親子散策、油山の里山から選べます。2時間なら天神北まで歩き、半日取れるなら海辺か大濠へ。油山は先に帰りの足を決めておきましょう。
+      </p>
+    </header>
+
+    <div class="mt-8 grid items-start gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <figure>
+        <img
+          src="/images/fukuoka-walking-map.svg"
+          alt="北に博多湾、西に百道浜と大濠、東に博多旧市街、南に油山。地図のAからEと番号は各コースの本文に対応。"
+          width="680"
+          height="708"
+          fetchpriority="high"
+          class="h-auto w-full rounded-2xl"
+        />
+        <figcaption class="mt-3 text-sm leading-6">位置と訪問順を示すオリジナル案内図です。縮尺は一定ではありません。</figcaption>
+      </figure>
+      <nav class="rounded-2xl border border-line bg-white p-4" aria-label="散策コース">
+        <ol class="space-y-2">
+          {routes.map((route, index) => (
+            <li>
+              <a href={`#${route.id}`} class="flex min-h-12 items-center gap-3 rounded-xl px-2 py-2 hover:bg-paper">
+                <span class="route-mark" style={`--route-color:${route.color}`}>{String.fromCharCode(65 + index)}</span>
+                <span><strong class="block">{route.name}</strong><span class="text-sm">{route.time}</span></span>
+              </a>
+              <ol class="mb-3 space-y-1 px-2 text-sm leading-6 md:hidden">
+                {route.points.map(({ name }, pointIndex) => (
+                  <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
+                    <span class="font-bold">{String.fromCharCode(65 + index)}{pointIndex + 1}</span>
+                    <span>{name}</span>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+
+    <div class="mt-12 space-y-10">
+      {routes.map((route, index) => {
+        const letter = String.fromCharCode(65 + index);
+        return (
+          <section id={route.id} aria-labelledby={`${route.id}-heading`} class="scroll-mt-24 rounded-2xl border border-line bg-white p-5 sm:p-8" style={`--route-color:${route.color}`}>
+            <h2 id={`${route.id}-heading`} class="flex items-center gap-3 font-serif text-2xl font-bold sm:text-3xl"><span class="route-mark">{letter}</span>{route.name}</h2>
+            <p class="mt-3 text-sm leading-6">{route.area} <span class="mx-1" aria-hidden="true">／</span> {route.time}</p>
+            <ol class="mt-5">
+              {route.points.map(({name, slug, transfer, stay, ticket, detail, source}, pointIndex) => (
+                <li class="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3 border-t border-line py-4">
+                  <span class="route-mark">{letter}{pointIndex + 1}</span>
+                  <div>
+                    <h3 class="text-lg font-bold">
+                      {slug ? <a class="underline decoration-moss/50 underline-offset-4" href={`/nearby/${slug}`}>{name}</a> : name}
+                    </h3>
+                    <p class="mt-1 text-sm leading-7">{transfer}。{stay}。</p>
+                    <p class="text-sm leading-7">{detail}</p>
+                    <p class="mt-1 text-sm leading-7">{ticket}。 <a href={source} aria-label={`${name}の公式案内`} class="font-bold text-moss underline underline-offset-4">公式案内</a></p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p class="rounded-lg bg-paper p-4 text-sm leading-7">{route.tip}</p>
+            {route.id === 'coast' && <p class="mt-3 text-sm leading-7"><a class="text-moss underline underline-offset-4" href="https://www.fukuokatower.co.jp/access/">福岡タワーのバス案内</a>・<a class="text-moss underline underline-offset-4" href="https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/access.html">博多ふ頭へのアクセス</a></p>}
+            {route.id === 'rural' && <p class="mt-3 text-sm leading-7"><a class="text-moss underline underline-offset-4" href="https://www.nnr.co.jp/bus/rinjibus/detail.php?id=2351">西鉄の臨時バス時刻表</a>・<a class="text-moss underline underline-offset-4" href="https://www.aburayama-fukuoka.com/mobility_information/">油山の園内モビリティ</a></p>}
+          </section>
+        );
+      })}
+    </div>
+
+    <section class="mt-12" aria-labelledby="tips">
+      <h2 id="tips" class="font-serif text-3xl font-bold">出発前のチェック</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-5 text-sm leading-7">
+        <li>春と秋は午前から歩き、夏は昼の屋外を短めに。雨なら六本松の屋内施設へ。油山や百道浜は市街地とは別に降雨・風を確認しましょう。<a class="underline underline-offset-4" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=400000">気象庁・福岡県の予報</a></li>
+        <li>所要時間は乗換や信号で前後します。鉄道の天神駅は空港線、天神南駅は七隈線です。地下鉄・バスでは交通系ICが便利。小規模な店や屋台に備え少額の現金も用意しましょう。<a class="underline underline-offset-4" href="/access">天神ふれあい広場へのアクセス</a></li>
+        <li>訪日旅行では旅券と国籍・地域別の査証要否を確認し、保険の連絡先と予約控えをオフラインで見られるように。充電器は日本のコンセントと電圧に対応するか確認しましょう。<a class="underline underline-offset-4" href="https://www.mofa.go.jp/mofaj/toko/visa/">外務省・査証の案内</a>・<a class="underline underline-offset-4" href="https://www.japan.travel/en/plan/plug-and-electricity/">日本の電源案内</a></li>
+        <li>神社では参拝者が先に通れるよう道を空け、撮影の案内に従いましょう。事件・事故は110、火事・救急は119。<a class="underline underline-offset-4" href="https://www.japan.travel/en/plan/hotline/">日本政府観光局の緊急連絡案内</a></li>
+      </ul>
+    </section>
+
+    <section class="mt-12" aria-labelledby="faq">
+      <h2 id="faq" class="font-serif text-3xl font-bold">よくある質問</h2>
+      <dl class="mt-4">
+        {faq.map(([question, answer]) => (
+          <div class="border-t border-line py-4">
+            <dt class="font-bold">{question}</dt>
+            <dd class="mt-2 text-sm leading-7">{answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <nav class="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-moss" aria-label="天神の関連情報">
+      <a class="underline underline-offset-4" href="/nearby">周辺スポット</a>
+      <a class="underline underline-offset-4" href="/events">広場のイベント</a>
+      <a class="underline underline-offset-4" href="/food">天神の周辺グルメ</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .route-mark {
+    display: inline-grid;
+    width: 2.25rem;
+    min-height: 2.25rem;
+    place-items: center;
+    align-self: start;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--route-color);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+</style>

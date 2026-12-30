@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="708" viewBox="0 0 680 708" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">福岡・天神からめぐる5つの散策ルート</title>
+  <desc id="map-desc">北に博多湾、西に百道浜と大濠、東に博多旧市街。南の油山は拡大図。Aは博多の歴史、Bは街の緑、Cは海辺、Dは親子、Eは里山。番号は本文の訪問順に対応します。縮尺なし。</desc>
+  <rect width="680" height="708" rx="28" fill="#f7efdc" />
+  <path d="M1 86H679V135Q629 164 597 144T541 153Q480 113 435 163T309 197Q264 177 231 206T180 192Q142 173 122 190Q65 174 1 203Z" fill="#d7eaf0" />
+  <path d="M1 203Q65 174 122 190Q142 173 180 192T231 206Q264 177 309 197T435 163Q480 113 541 153T597 144Q629 164 679 135" fill="none" stroke="#8bb7bd" stroke-width="3" />
+  <path d="M506 154Q480 223 510 263T522 341Q509 388 536 447T560 506" fill="none" stroke="#badce2" stroke-width="14" />
+  <path d="M183 315q-28 20-23 50t35 33q21-4 27-42t-14-45q-15-3-25 4Z" fill="#bfdee1" stroke="#8bb7bd" stroke-width="2" />
+  <path d="M44 281Q141 305 285 277T440 270Q506 282 637 271M55 424Q204 400 327 424T649 414M309 267Q339 324 327 405T314 488" fill="none" stroke="#e2d6bd" stroke-width="5" stroke-linecap="round" />
+  <path d="M36 147q16-8 32 0t32 0m145 7q16-8 32 0t32 0m277-32q14-6 28 0t28 0" stroke="#8bb7bd" stroke-width="2" fill="none" />
+  <rect x="35" y="510" width="610" height="168" rx="18" fill="#f0eed7" stroke="#b4aa89" stroke-width="2" />
+  <path d="M430 644q37-91 75-55q22-34 50 9q15-25 45 46z" fill="#d9dfb8" />
+  <path d="M465 637l14-24 13 24m35-11 15-27 15 27m17 20 12-21 12 21" fill="none" stroke="#81925e" stroke-width="3" stroke-linejoin="round" />
+  <g font-family="system-ui, sans-serif" fill="#26382d">
+    <text x="34" y="49" font-size="28" font-weight="700">福岡・天神 散策マップ</text>
+    <text x="35" y="73" font-size="16">5つのテーマで、街から海辺と里山へ</text>
+    <text x="209" y="125" font-size="23" fill="#175d78">博多湾</text>
+    <text x="59" y="245" font-size="20">百道浜</text>
+    <text x="544" y="121" font-size="20">博多ふ頭</text>
+    <text x="535" y="397" font-size="20">博多旧市街</text>
+    <text x="166" y="303" font-size="20">大濠</text>
+    <text x="156" y="496" font-size="20">六本松</text>
+    <text x="304" y="313" font-size="20" font-weight="700">天神</text>
+    <path d="M366 362v-24h15v24m-19 0h23" stroke="#293a31" stroke-width="2" fill="none" />
+    <text x="282" y="390" font-size="17">ふれあい広場</text>
+    <text x="640" y="194" text-anchor="middle" font-size="18">北</text>
+    <path d="M640 230v-24m-5 6 5-8 5 8" stroke="#26382d" stroke-width="2" fill="none" />
+    <text x="56" y="541" font-size="21" font-weight="700">南へ　油山の拡大図</text>
+    <text x="365" y="586" font-size="19">牧場側</text>
+    <text x="71" y="594" font-size="19">市民の森側</text>
+    <text x="37" y="697" font-size="15">番号は本文の訪問順　／　縮尺のない散策案内図</text>
+  </g>
+  <path d="M442 289 Q479 295 487 356 T560 355 L591 323" stroke="#913950" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" fill="none" />
+  <path d="M437 363 Q416 353 405 320 T422 245" stroke="#1e6746" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" fill="none" />
+  <path d="M566 154 Q554 196 493 215 C377 240 235 225 114 205 Q115 240 124 269" stroke="#175d8b" stroke-width="5" stroke-dasharray="15 7" stroke-linecap="round" fill="none" />
+  <path d="M203 461 Q216 425 241 395 L248 346" stroke="#8b4e16" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round" fill="none" />
+  <path d="M340 582 Q294 561 250 577 Q222 593 224 629" stroke="#6b4f86" stroke-width="5" stroke-dasharray="11 5 2 5" stroke-linecap="round" fill="none" />
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700">
+  <g fill="#913950" stroke="#fffdf3" stroke-width="2">
+    <circle cx="442" cy="289" r="17" /><text x="442" y="295" fill="#fffdf3" stroke="none">A1</text>
+    <circle cx="487" cy="356" r="17" /><text x="487" y="362" fill="#fffdf3" stroke="none">A2</text>
+    <circle cx="560" cy="355" r="17" /><text x="560" y="361" fill="#fffdf3" stroke="none">A3</text>
+    <circle cx="591" cy="323" r="17" /><text x="591" y="329" fill="#fffdf3" stroke="none">A4</text>
+  </g>
+  <g fill="#1e6746" stroke="#fffdf3" stroke-width="2">
+    <circle cx="437" cy="363" r="17" /><text x="437" y="369" fill="#fffdf3" stroke="none">B1</text>
+    <circle cx="405" cy="320" r="17" /><text x="405" y="326" fill="#fffdf3" stroke="none">B2</text>
+    <circle cx="422" cy="245" r="17" /><text x="422" y="251" fill="#fffdf3" stroke="none">B3</text>
+  </g>
+  <g fill="#175d8b" stroke="#fffdf3" stroke-width="2">
+    <circle cx="566" cy="154" r="17" /><text x="566" y="160" fill="#fffdf3" stroke="none">C1</text>
+    <circle cx="114" cy="205" r="17" /><text x="114" y="211" fill="#fffdf3" stroke="none">C2</text>
+    <circle cx="124" cy="269" r="17" /><text x="124" y="275" fill="#fffdf3" stroke="none">C3</text>
+  </g>
+  <g fill="#8b4e16" stroke="#fffdf3" stroke-width="2">
+    <circle cx="203" cy="461" r="17" /><text x="203" y="467" fill="#fffdf3" stroke="none">D1</text>
+    <circle cx="241" cy="395" r="17" /><text x="241" y="401" fill="#fffdf3" stroke="none">D2</text>
+    <circle cx="248" cy="346" r="17" /><text x="248" y="352" fill="#fffdf3" stroke="none">D3</text>
+  </g>
+  <g fill="#6b4f86" stroke="#fffdf3" stroke-width="2">
+    <circle cx="340" cy="582" r="17" /><text x="340" y="588" fill="#fffdf3" stroke="none">E1</text>
+    <circle cx="250" cy="577" r="17" /><text x="250" y="583" fill="#fffdf3" stroke="none">E2</text>
+    <circle cx="224" cy="629" r="17" /><text x="224" y="635" fill="#fffdf3" stroke="none">E3</text>
+  </g>
+  </g>
+</svg>

@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  disableAnalytics?: boolean;
   imageAlt?: string;
   mapHref?: string;
   mapLabel?: string;
@@ -22,6 +23,7 @@ const {
   description = site.description,
   image = '/images/plaza/festival-dance.webp',
   noindex = false,
+  disableAnalytics = false,
   imageAlt = '福岡市役所西側ふれあい広場（福岡・天神）',
   pageSchema,
 } = Astro.props;
@@ -86,13 +88,17 @@ const schema = pageSchema ?? {
     <meta name="twitter:image:alt" content={imageAlt} />
     <title>{pageTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4}`}></script>
-    <script is:inline define:vars={{ measurementId: site.ga4 }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', measurementId);
-    </script>
+    {!disableAnalytics && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4}`}></script>
+        <script is:inline define:vars={{ measurementId: site.ga4 }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', measurementId);
+        </script>
+      </>
+    )}
   </head>
   <body>
     <Header mapHref={Astro.props.mapHref} mapLabel={Astro.props.mapLabel} />
